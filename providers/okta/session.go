@@ -14,6 +14,7 @@ type Session struct {
 	AuthURL      string
 	AccessToken  string
 	RefreshToken string
+	IDToken      string
 	ExpiresAt    time.Time
 	UserID       string
 }
@@ -43,6 +44,15 @@ func (s *Session) Authorize(provider goth.Provider, params goth.Params) (string,
 	s.AccessToken = token.AccessToken
 	s.RefreshToken = token.RefreshToken
 	s.ExpiresAt = token.Expiry
+	s.IDToken = ""
+
+	idToken := token.Extra("id_token")
+	if idToken != nil {
+		if stringIdToken, ok := idToken.(string); ok {
+			s.IDToken = stringIdToken
+		}
+	}
+
 	return token.AccessToken, err
 }
 

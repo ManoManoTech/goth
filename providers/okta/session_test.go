@@ -36,7 +36,7 @@ func Test_ToJSON(t *testing.T) {
 	s := &okta.Session{}
 
 	data := s.Marshal()
-	a.Equal(data, `{"AuthURL":"","AccessToken":"","RefreshToken":"","ExpiresAt":"0001-01-01T00:00:00Z","UserID":""}`)
+	a.Equal(data, `{"AuthURL":"","AccessToken":"","RefreshToken":"","IDToken":"","ExpiresAt":"0001-01-01T00:00:00Z","UserID":""}`)
 }
 
 func Test_String(t *testing.T) {
